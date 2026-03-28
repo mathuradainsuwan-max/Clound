@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSnap Inventory</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background: #f4f7f6; margin: 0; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+        .btn-scan { background: #0078d4; color: white; border: none; padding: 15px 30px; border-radius: 50px; font-size: 18px; cursor: pointer; transition: 0.3s; }
+        .btn-scan:hover { background: #005a9e; }
+        #preview { width: 100%; border-radius: 10px; margin-top: 15px; display: none; }
+        .status { margin-top: 20px; color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>📸 SmartSnap</h1>
+        <p>ถ่ายรูปป้ายสินค้าเพื่อเช็กสต็อก</p>
+        
+        <input type="file" id="fileInput" accept="image/*" capture="camera" style="display: none;">
+        <button class="btn-scan" onclick="document.getElementById('fileInput').click()">สแกนสินค้าตอนนี้</button>
+        
+        <img id="preview" src="" alt="Preview">
+        
+        <div id="result" style="margin-top:20px; font-weight:bold; color:#0078d4;"></div>
+        <p class="status">Powered by Azure AI Vision (Free Tier)</p>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('preview');
+        const result = document.getElementById('result');
+
+        fileInput.onchange = evt => {
+            const [file] = fileInput.files;
+            if (file) {
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = 'block';
+                result.innerText = "กำลังส่งรูปไปวิเคราะห์ที่ Azure AI... ⏳";
+                
+                // จำลองการทำงานของ AI (Demo Mode)
+                setTimeout(() => {
+                    result.innerHTML = "✅ ตรวจพบ: ปลากระป๋องตราไก่ <br> คงเหลือ: 24 ชิ้น <br> ราคา: 18.50 บาท";
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>
